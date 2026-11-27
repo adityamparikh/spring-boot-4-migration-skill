@@ -14,15 +14,48 @@ When installed, this skill gives Claude Code targeted guidance on the breaking c
 - **Verification script**: Bridge-aware PASS/FAIL/WARN/BRIDGE checks
 - **Enterprise rollout**: Wave-based strategy for organizations with many services
 
-## Installation
+## Install
 
-Clone the skill into your Claude Code skills directory:
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
+
+### One command, any agent (recommended)
+
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
 
 ```bash
-git clone https://github.com/adityamparikh/spring-boot-4-migration-skill.git ~/.claude/skills/spring-boot-4-migration
+npx skills add adityamparikh/spring-boot-4-migration-skill -g
 ```
 
-Claude Code will pick up the skill on the next session.
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
+
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/spring-boot-4-migration-skill ~/.agents/skills/spring-boot-4-migration
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/spring-boot-4-migration ~/.claude/skills/spring-boot-4-migration
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/spring-boot-4-migration ~/.kiro/skills/spring-boot-4-migration
+```
+
+For a single project, clone into the project's `.agents/skills/spring-boot-4-migration` folder (or `.claude/skills/spring-boot-4-migration` for Claude Code). Update with `git -C ~/.agents/skills/spring-boot-4-migration pull`. Keep the folder named `spring-boot-4-migration`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/spring-boot-4-migration-skill
+/plugin install spring-boot-4-migration@spring-boot-4-migration
+```
+
+Installed as a plugin, the skill is namespaced as `/spring-boot-4-migration:spring-boot-4-migration`.
 
 ## Usage
 

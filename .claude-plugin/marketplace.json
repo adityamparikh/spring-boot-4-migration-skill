@@ -1,0 +1,20 @@
+{
+  "name": "spring-boot-4-migration",
+  "owner": {
+    "name": "Aditya Parikh",
+    "url": "https://github.com/adityamparikh"
+  },
+  "metadata": {
+    "description": "Claude Code skill for migrating Spring Boot 3.x to 4.x and staying current across 4.x minor versions"
+  },
+  "plugins": [
+    {
+      "name": "spring-boot-4-migration",
+      "source": "./",
+      "description": "Claude Code skill for migrating Spring Boot 3.x to 4.x and staying current across 4.x minor versions",
+      "homepage": "https://github.com/adityamparikh/spring-boot-4-migration-skill",
+      "repository": "https://github.com/adityamparikh/spring-boot-4-migration-skill",
+      "license": "Apache-2.0"
+    }
+  ]
+}
